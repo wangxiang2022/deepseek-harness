@@ -84,9 +84,7 @@
   justify-content: center;
 }
 
-/* The swim morph's curves poke slightly past the viewBox edges, so clipping
-   would slice the tail mid-wag. The hero mark stays in the same primary ink
-   as its headline. */
+/* The hover sway belongs to the mark itself; keep it in the same primary ink as the headline. */
 .fish {
   display: block;
   overflow: visible;

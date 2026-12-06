@@ -25,8 +25,6 @@ const HERO_HOLE = 'conversation.hero.brand.mark'
 async function bench(declare = true) {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
-  // The plugin injects `theme` because the whale reads the `useTheme` standard prop that service's owner publishes.
-  ctx.provide('theme', {} as never)
   const slots = ctx.get('slots') as SlotRegistry
   const declareHoles = () => slots.register({
     name: 'root',
@@ -44,11 +42,11 @@ describe('official browser-brand plugin', () => {
     expect(hostApply).not.toThrow()
   })
 
-  it('declares the slot registry and the theme owner of the useTheme prop', () => {
-    expect(inject).toEqual(['slots', 'theme'])
+  it('declares the slot registry', () => {
+    expect(inject).toEqual(['slots'])
   })
 
-  it('keeps local sidebar branding and provides the same blank-home feedback', async () => {
+  it('keeps local sidebar branding and provides the same blank-home watermark', async () => {
     vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'local')
     const subject = await bench()
     await subject.ctx.plugin({ inject: [...inject], apply }).await()
@@ -88,14 +86,14 @@ describe('official browser-brand plugin', () => {
     expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
   })
 
-  it('registers the whale as a self-contained frame layer without replacing the hero mark', async () => {
+  it('registers the watermark as a self-contained frame layer without replacing the hero mark', async () => {
     vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'official')
     const subject = await bench()
     const fiber = subject.ctx.plugin({ inject: [...inject], apply })
     try {
       await fiber.await()
       const [entry] = subject.slots.entries('conversation.hero.frame')
-      expect(entry?.options.id).toBe('pixel-whale')
+      expect(entry?.options.id).toBe('home-brand-watermark')
       expect(entry?.inject).toBeUndefined()
       expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
     } finally {

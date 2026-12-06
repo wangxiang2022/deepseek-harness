@@ -3,18 +3,27 @@
   display: contents;
 }
 
-.canvas {
-  --home-whale-code-ink: var(--dsw-alias-label-primary);
+.watermark {
   /* The host isolates stacking at the Conversation root, so -1 lands above its background and below its content. */
   position: absolute;
   inset: 0;
   z-index: -1;
-  width: 100%;
-  height: 100%;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
-  opacity: 0.18;
   color: var(--dsw-alias-label-secondary);
-  filter: grayscale(1);
-  font-family: var(--ds-font-family-code);
+  opacity: 0.12;
+}
+
+.mark {
+  display: block;
+  width: min(44vw, 420px);
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .mark {
+    width: 70vw;
+  }
 }
