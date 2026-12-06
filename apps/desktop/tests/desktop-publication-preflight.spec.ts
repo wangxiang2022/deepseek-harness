@@ -105,7 +105,7 @@ it('verifies signatures once when publishing a stable-marked build to all three 
     await writeFile(join(app, 'package.json'), JSON.stringify({ version: '1.0.0' }))
     await writeFile(join(configRoot, 'presets/production.env'), 'DSH_DESKTOP_AUTO_UPDATE_ENV=production\n')
     await writeFile(join(configRoot, 'publishing/production.json'), JSON.stringify({
-      edgeOneZoneId: 'zone-fixture', bucket: 'prod-1250000000', origin: 'https://download.deepseek.com',
+      edgeOneZoneId: 'zone-fixture', bucket: 'prod-1250000000', origin: 'https://download.qmfh.vip',
       credentialsFile: join(root, 'absent-credentials.json'),
       githubApp: { clientId: 'app', privateKeyFile: join(root, 'absent-app.pem') },
     }))
@@ -117,7 +117,7 @@ it('verifies signatures once when publishing a stable-marked build to all three 
     await writeFile(join(artifacts, `${base}.dmg`), 'fixture DMG')
     await writeFile(join(artifacts, 'mac-arm64-release.json'), JSON.stringify({
       schemaVersion: 1, channel: 'stable', target: 'mac-arm64', environment: 'production', version: '1.0.0', commit, dirty: false,
-      publicUrl: 'https://download.deepseek.com/dsh-desk/feeds/mac-arm64/',
+      publicUrl: 'https://download.qmfh.vip/dsh-desk/feeds/mac-arm64/',
     }))
     await writeFile(join(artifacts, 'stable-mac.yml'), JSON.stringify({
       version: '1.0.0', files: [{ url: `${base}.zip`, size: Buffer.byteLength(bytes),
@@ -195,6 +195,6 @@ it('verifies signatures once when publishing a stable-marked build to all three 
     expect(tagCalls).toEqual(Array(2).fill(`owner/repo@1.0.0#${commit}:fixture-app-token`))
     expect(objects.get('dsh-desk/feeds/mac-arm64/stable-mac.yml')?.contents).toContain('version: 1.0.0')
     expect(objects.get('dsh-desk/feeds/mac-arm64/develop-mac.yml')?.contents)
-      .toContain('https://download.deepseek.com/dsh-desk/bin/mac-arm64/develop/')
+      .toContain('https://download.qmfh.vip/dsh-desk/bin/mac-arm64/develop/')
   } finally { await rm(root, { recursive: true, force: true }) }
 })
