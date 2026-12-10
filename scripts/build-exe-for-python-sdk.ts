@@ -28,14 +28,14 @@ const DEPLOY_ROOT_PACKAGE = 'dsh-python-runtime-closure'
 /** The sole executable entry inside the deployed closure. */
 const ENTRY_BIN = 'runtime-bootstrap.mjs'
 /** Python-visible executable basename. */
-const OUTPUT_BASENAME = 'deepseek-harness-sdk-runtime'
+const OUTPUT_BASENAME = 'smart-workbench-sdk-runtime'
 /** Node major accepted in `--targets`; SEA mode requires at least Node 22. */
 const NODE_RANGE = 'node24'
 /** Exact Node release embedded in every executable, shared with the desktop primary runtime. */
 const NODE_VERSION = primaryLock.nodeVersion
 const OUT_DIR = 'dist-exe'
 /** Python package destination; created when absent. */
-const PYTHON_RUNTIME_DIR = 'python/sdk-runtime/src/deepseek_harness_runtime/runtime'
+const PYTHON_RUNTIME_DIR = 'python/sdk-runtime/src/smart_workbench_runtime/runtime'
 /** The deployed closure doubles as the node-mode carrier. */
 const PYTHON_NODE_SUBDIR = 'node'
 /** Documentation excluded from the generated runtime directory. */

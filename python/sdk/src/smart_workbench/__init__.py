@@ -1,4 +1,4 @@
-from .api import DeepSeekHarness, DeepSeekHarnessConfig, RunResult, Session
+from .api import SmartWorkbench, SmartWorkbenchConfig, RunResult, Session
 from .client import HarnessClient, HarnessConfig, UserQuestionHandler
 from .errors import SdkProtocolError
 from .models import (
@@ -7,8 +7,8 @@ from .models import (
 )
 
 __all__ = [
-    "DeepSeekHarness",
-    "DeepSeekHarnessConfig",
+    "SmartWorkbench",
+    "SmartWorkbenchConfig",
     "Session",
     "RunResult",
     "ResumeSessionOptions",

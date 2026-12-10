@@ -9,8 +9,8 @@ import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
 
-from deepseek_harness import DeepSeekHarness, Notification
-from deepseek_harness.api import final_response
+from smart_workbench import SmartWorkbench, Notification
+from smart_workbench.api import final_response
 
 
 def display(notification: Notification) -> dict | None:
@@ -40,7 +40,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.objective.strip() or not math.isfinite(args.timeout_seconds) or args.timeout_seconds <= 0:
         parser.error("objective must be non-blank and timeout-seconds must be finite and positive")
-    with DeepSeekHarness(
+    with SmartWorkbench(
         dsh_home=str(args.dsh_home.resolve()), cwd=str(args.workspace.resolve()),
         profile="sdk", model=args.model, env={"DSH_PERMISSION_MODE": "workspace-write"},
     ) as harness:

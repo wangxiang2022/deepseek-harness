@@ -1,4 +1,4 @@
-/** Harness home and persistent Electron browser data for unpackaged Desktop launches. */
+/** Smart Workbench home and persistent Electron browser data for unpackaged Desktop launches. */
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, renameSync, rmdirSync, rmSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { defaultDshHome, DSH_HOME_ENV, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
@@ -43,7 +43,7 @@ function empty(path: string): boolean {
 }
 
 /**
- * Use the default Harness home unless only the local development home holds data.
+ * Use the default Smart Workbench home unless only the local development home holds data.
  * A nonempty local home moves into a missing or empty default home; when both hold data, or the default home is a symbolic link,
  * nothing moves and the local home stays in use. A move across volumes copies into a sibling of the default home first, so the
  * default home appears only complete, and deletes the local home last.
@@ -55,7 +55,7 @@ function selectHome(local: string, home: string, userDataDirs: readonly string[]
     console.log(`desktop development: ${home} ${link ? 'is a symbolic link' : 'holds data'}; using ${local}`)
     return local
   }
-  if (userDataDirs.some(profileInUse)) throw new Error(`desktop development: a running Harness Dev still uses ${local}; quit it and retry`)
+  if (userDataDirs.some(profileInUse)) throw new Error(`desktop development: a running Smart Workbench Dev still uses ${local}; quit it and retry`)
   try {
     if (existsSync(home)) rmdirSync(home)
     mkdirSync(dirname(home), { recursive: true })
@@ -82,14 +82,14 @@ function selectHome(local: string, home: string, userDataDirs: readonly string[]
 
 /**
  * Resolve development state. Browser data and the local development home live under `.desktop-dev`, which `pnpm run clean` keeps;
- * a missing one receives the state an earlier launcher left under `.desktop-build/development` unless a running Harness Dev still
- * owns that browser profile. Without `DSH_HOME`, the Harness home is the default home, into which a nonempty local home moves while
+ * a missing one receives the state an earlier launcher left under `.desktop-build/development` unless a running Smart Workbench Dev still
+ * owns that browser profile. Without `DSH_HOME`, the Smart Workbench home is the default home, into which a nonempty local home moves while
  * the default home is missing or empty; when both hold data, the local home stays in use.
  * A nonblank `DSH_HOME` resolves as in every other mode, and `DSH_HOME` and `DSH_DESKTOP_USER_DATA_DIR` move nothing.
  * @param appRoot - Desktop application directory.
  * @param environment - Launch environment with optional location overrides.
- * @param defaultHome - Harness home used without `DSH_HOME`.
- * @returns Harness home and Electron user-data directories.
+ * @param defaultHome - Smart Workbench home used without `DSH_HOME`.
+ * @returns Smart Workbench home and Electron user-data directories.
  */
 export function prepareDevelopmentState(
   appRoot: string,
@@ -104,7 +104,7 @@ export function prepareDevelopmentState(
     if (!existsSync(path) && existsSync(legacy)) {
       // POSIX renames a directory that a running process still writes, which would split its state.
       if (profileInUse(join(legacyRoot, 'electron-user-data'))) {
-        throw new Error(`desktop development: a running Harness Dev still uses ${legacyRoot}; quit it and retry`)
+        throw new Error(`desktop development: a running Smart Workbench Dev still uses ${legacyRoot}; quit it and retry`)
       }
       try {
         mkdirSync(join(appRoot, '.desktop-dev'), { recursive: true })
@@ -119,7 +119,7 @@ export function prepareDevelopmentState(
   }
   const userData = select(environment.DSH_DESKTOP_USER_DATA_DIR, 'electron-user-data')
   if (environment[DSH_HOME_ENV]?.trim()) return { home: resolveDshHome(undefined, environment), userData }
-  // A launch with its own browser data must not move the local home from under a running default Harness Dev.
+  // A launch with its own browser data must not move the local home from under a running default Smart Workbench Dev.
   const userDataDirs = [...new Set([join(appRoot, '.desktop-dev', 'electron-user-data'), userData])]
   return { home: selectHome(select(undefined, 'home'), defaultHome, userDataDirs), userData }
 }

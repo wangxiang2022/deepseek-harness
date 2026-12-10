@@ -10,8 +10,8 @@ import sys
 import threading
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness, Notification, UserQuestionRequest
-from deepseek_harness.api import final_response
+from smart_workbench import SmartWorkbench, Notification, UserQuestionRequest
+from smart_workbench.api import final_response
 
 
 class _PlanReviews:
@@ -158,7 +158,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.task.strip():
         parser.error("task must be non-blank")
-    with _PlanReviews() as reviews, DeepSeekHarness(
+    with _PlanReviews() as reviews, SmartWorkbench(
         dsh_home=str(args.dsh_home.resolve()), cwd=str(args.workspace.resolve()),
         profile="sdk", model=args.model, on_user_question=reviews.answer,
         env={"DSH_PERMISSION_MODE": "workspace-write"},

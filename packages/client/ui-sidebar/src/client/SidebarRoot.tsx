@@ -38,14 +38,12 @@ import css from './SidebarRoot.module.css'
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
 const COLLAPSE_SETTLE_MS = 150
 
-/** Format complete-build metadata for the local brand badge. */
+/** Product version shown by this branded build, independent of the checkout's build metadata. */
+const LOCAL_BUILD_VERSION = '2.0.0-alpha-Pure'
+
+/** Format the local brand badge version, omitting commit and dirty suffixes. */
 function localBuildVersion(): string | undefined {
-  const version = process.env.DSH_CLIENT_VERSION
-  if (version === undefined) return undefined
-  const commit = process.env.DSH_CLIENT_COMMIT_HASH
-  return version
-    + (commit === undefined ? '' : `-${commit}`)
-    + (process.env.DSH_CLIENT_GIT_DIRTY === 'true' ? '-dirty' : '')
+  return process.env.DSH_CLIENT_VERSION === undefined ? undefined : LOCAL_BUILD_VERSION
 }
 
 type PanelRowProps =

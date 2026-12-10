@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 240 240" fill="none">
-<defs><linearGradient id="brand-navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2545"/><stop offset="1" stop-color="#1D5C8C"/></linearGradient><linearGradient id="brand-gold" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#F6E3BC"/><stop offset=".55" stop-color="#E0C28D"/><stop offset="1" stop-color="#B4883F"/></linearGradient></defs>
-  <circle cx="120" cy="120" r="106" fill="none" stroke="url(#brand-gold)" stroke-width="5"/>
-  <path d="M120,40 C96,50 72,68 54,96" fill="none" stroke="url(#brand-navy)" stroke-width="17.5" stroke-linecap="round"/>
-  <path d="M120,40 C144,50 168,68 186,96" fill="none" stroke="url(#brand-gold)" stroke-width="17.5" stroke-linecap="round"/>
-  <rect x="78" y="120" width="84" height="84" rx="15" ry="15" fill="none" stroke="url(#brand-navy)" stroke-width="17"/>
-  <path d="M120,149.5 C122.12,157 125,159.88 132.5,162 C125,164.12 122.12,167 120,174.5 C117.88,167 115,164.12 107.5,162 C115,159.88 117.88,157 120,149.5 Z" fill="url(#brand-gold)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fbfcfe"/><stop offset="1" stop-color="#e9eef6"/>
+</linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#tile)"/>
+<svg x="10" y="10" width="44" height="44" viewBox="0 0 240 240"><defs><linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2E52"/><stop offset="1" stop-color="#1E6394"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#BE8C35"/><stop offset=".55" stop-color="#A27527"/><stop offset="1" stop-color="#745216"/></linearGradient></defs>
+  <circle cx="120" cy="120" r="106" fill="none" stroke="url(#mg)" stroke-width="4"/>
+  <path d="M120,40 C96,50 72,68 54,96" fill="none" stroke="url(#mb)" stroke-width="17.5" stroke-linecap="round"/>
+  <path d="M120,40 C144,50 168,68 186,96" fill="none" stroke="url(#mg)" stroke-width="17.5" stroke-linecap="round"/>
+  <rect x="78" y="120" width="84" height="84" rx="15" ry="15" fill="none" stroke="url(#mb)" stroke-width="17"/>
+  <path d="M120,149.5 C122.12,157 125,159.88 132.5,162 C125,164.12 122.12,167 120,174.5 C117.88,167 115,164.12 107.5,162 C115,159.88 117.88,157 120,149.5 Z" fill="url(#mg)"/></svg>
 </svg>

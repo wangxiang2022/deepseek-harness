@@ -1,4 +1,4 @@
-/** Boot the materialized target runtime without access to a user's Harness profile. */
+/** Boot the materialized target runtime without access to a user's Smart Workbench profile. */
 
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { rm } from 'node:fs/promises'

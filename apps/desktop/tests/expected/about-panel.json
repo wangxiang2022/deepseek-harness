@@ -1,12 +1,12 @@
 {
   "darwin:en-US": {
     "menu": [
-      { "label": "About DeepSeek Harness", "role": "about" },
+      { "label": "About Smart Workbench", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "DeepSeek Harness",
-      "applicationVersion": "1.0.0",
+      "applicationName": "智慧工作台",
+      "applicationVersion": "2.0.0-alpha-Pure",
       "version": "",
       "copyright": "",
       "iconPath": "<app icon>"
@@ -14,12 +14,12 @@
   },
   "darwin:zh-CN": {
     "menu": [
-      { "label": "关于 DeepSeek Harness", "role": "about" },
+      { "label": "关于 智慧工作台", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "DeepSeek Harness",
-      "applicationVersion": "1.0.0",
+      "applicationName": "智慧工作台",
+      "applicationVersion": "2.0.0-alpha-Pure",
       "version": "",
       "copyright": "",
       "iconPath": "<app icon>"
@@ -27,12 +27,12 @@
   },
   "win32:zh-CN": {
     "menu": [
-      { "label": "关于 DeepSeek Harness" },
+      { "label": "关于 智慧工作台" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "DeepSeek Harness",
-      "applicationVersion": "1.0.0",
+      "applicationName": "智慧工作台",
+      "applicationVersion": "2.0.0-alpha-Pure",
       "version": "",
       "copyright": "",
       "iconPath": "<app icon>"
@@ -40,12 +40,12 @@
   },
   "win32:en-US": {
     "menu": [
-      { "label": "About DeepSeek Harness" },
+      { "label": "About Smart Workbench" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "DeepSeek Harness",
-      "applicationVersion": "1.0.0",
+      "applicationName": "智慧工作台",
+      "applicationVersion": "2.0.0-alpha-Pure",
       "version": "",
       "copyright": "",
       "iconPath": "<app icon>"

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness import ApprovalRequestParams, HarnessClient, HarnessConfig
+from smart_workbench import ApprovalRequestParams, HarnessClient, HarnessConfig
 
 
 class EmptyResponse(BaseModel):

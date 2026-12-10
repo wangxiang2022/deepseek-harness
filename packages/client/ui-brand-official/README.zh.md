@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-本包在空白首页提供静态品牌水印，并让以 `official` profile 构建的客户端显示 DeepSeek Harness 侧栏品牌图形。随产品提供的 Web 与 Desktop 组合默认加载本包。其他构建 profile 保留原有品牌。首屏标志仍使用品牌标志回退。背景不渲染动画，也不增加模型请求。
+本包在空白首页提供静态品牌水印，并让以 `official` profile 构建的客户端显示智慧工作台侧栏品牌图形。随产品提供的 Web 与 Desktop 组合默认加载本包。其他构建 profile 保留原有品牌。首屏标志仍使用品牌标志回退。背景不渲染动画，也不增加模型请求。
 
 ## 目录
 

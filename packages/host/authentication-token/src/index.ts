@@ -7,6 +7,8 @@ import type { ConnectionTrustRequest, PeerScope } from '@deepseek-ai/dsh-client-
 import type {} from '@deepseek-ai/dsh-host-webserver'
 import { BrowserAuth } from './browser-auth.ts'
 
+export { BrowserAuth } from './browser-auth.ts'
+
 /** Stable plugin name. */
 export const name = 'host-authentication-token'
 /** Services owning request admission and the persistent signing key. */

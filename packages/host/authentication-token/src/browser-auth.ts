@@ -409,6 +409,36 @@ export class BrowserAuth {
   }
 
   /**
+   * Sign a v2 credential cookie for an operator created by the caller.
+   * @param request - request headers carrying the browser-facing Host authority.
+   * @param secure - whether the receiving listener serves TLS; adds the Cookie `Secure` attribute.
+   * @param id - Connection Peer id the cookie authenticates.
+   * @returns the Set-Cookie value, or undefined when the request has no parsable authority.
+   */
+  issueCredential(request: ConnectionTrustRequest, secure: boolean, id: PeerId): string | undefined {
+    const authority = requestAudience(request.headers, secure)
+    if (authority === undefined) return undefined
+    const issuedAt = Date.now()
+    const expiresAt = issuedAt + this.maxAgeMilliseconds
+    const value = encodeCookie({ version: 2, authority, id, issuedAt, expiresAt }, this.secret)
+    return sessionCookie(
+      cookieName(authority), value, expiresAt, Math.floor(this.maxAgeMilliseconds / 1000), secure,
+    )
+  }
+
+  /**
+   * Build the Set-Cookie value that removes this request authority's credential cookie.
+   * @param request - request headers carrying the browser-facing Host authority.
+   * @param secure - whether the receiving listener serves TLS; adds the Cookie `Secure` attribute.
+   * @returns the expiring Set-Cookie value, or undefined when the request has no parsable authority.
+   */
+  expireCredential(request: ConnectionTrustRequest, secure: boolean): string | undefined {
+    const authority = requestAudience(request.headers, secure)
+    if (authority === undefined) return undefined
+    return sessionCookie(cookieName(authority), '', 0, 0, secure)
+  }
+
+  /**
    * Verify the authority-bound browser cookie on a Host request.
    * @param request - request headers carrying Host and Cookie.
    * @param secure - whether the receiving listener uses TLS, including its default port.

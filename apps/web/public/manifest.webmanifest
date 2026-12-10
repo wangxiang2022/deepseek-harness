@@ -1,6 +1,6 @@
 {
-  "name": "DeepSeek Harness",
-  "short_name": "DSH",
+  "name": "Smart Workbench",
+  "short_name": "智慧工作台",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

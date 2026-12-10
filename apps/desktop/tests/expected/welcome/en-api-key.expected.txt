@@ -1,7 +1,7 @@
-DeepSeek Harness
-DeepSeek Harness
+Smart Workbench
+Smart Workbench
 Add an API key to get started
-Configure official DeepSeek models to start using Harness
+Configure official DeepSeek models to start using Smart Workbench
 Enter API key [password]
 Save and continue [disabled]
 Set up later

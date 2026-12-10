@@ -1,4 +1,4 @@
-/** Development launches choose the Harness home and keep browser data where repository cleaning does not remove it. */
+/** Development launches choose the Smart Workbench home and keep browser data where repository cleaning does not remove it. */
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -98,13 +98,13 @@ it('uses explicit locations without moving any state', () => {
   expect(existsSync(join(root, '.desktop-build', 'development', 'electron-user-data'))).toBe(true)
 })
 
-it.skipIf(process.platform === 'win32')('does not move state that a running Harness Dev still owns', () => {
+it.skipIf(process.platform === 'win32')('does not move state that a running Smart Workbench Dev still owns', () => {
   const { root, home, local, userData } = fixture()
   write(join(local, 'settings.json'), 'local')
   mkdirSync(userData, { recursive: true })
   symlinkSync(`host-${String(process.pid)}`, join(userData, 'SingletonLock'))
 
-  expect(() => prepareDevelopmentState(root, {}, home)).toThrow('a running Harness Dev still uses')
+  expect(() => prepareDevelopmentState(root, {}, home)).toThrow('a running Smart Workbench Dev still uses')
   expect(existsSync(join(local, 'settings.json'))).toBe(true)
   expect(existsSync(home)).toBe(false)
 })
@@ -155,6 +155,6 @@ it.skipIf(process.platform === 'win32')('checks the default browser data even wh
   symlinkSync(`host-${String(process.pid)}`, join(userData, 'SingletonLock'))
 
   expect(() => prepareDevelopmentState(root, { DSH_DESKTOP_USER_DATA_DIR: join(root, 'u') }, home))
-    .toThrow('a running Harness Dev still uses')
+    .toThrow('a running Smart Workbench Dev still uses')
   expect(existsSync(join(local, 'settings.json'))).toBe(true)
 })

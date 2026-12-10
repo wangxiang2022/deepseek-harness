@@ -23,9 +23,9 @@ from typing import Callable, Iterator, TypeVar
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness.models import CommandExecution
-from deepseek_harness import DeepSeekHarness, Notification, RunResult, Session
-from deepseek_harness.client import UserQuestionHandler
+from smart_workbench.models import CommandExecution
+from smart_workbench import SmartWorkbench, Notification, RunResult, Session
+from smart_workbench.client import UserQuestionHandler
 
 
 _WAIT_SECONDS = 30
@@ -243,7 +243,7 @@ def _dsh_bin() -> str | None:
 
 @dataclass
 class _Runtime:
-    harness: DeepSeekHarness
+    harness: SmartWorkbench
     model: _ModelServer
     workers: ThreadPoolExecutor
     logs: Path
@@ -286,7 +286,7 @@ def _runtime(
     patches = (patch,) if capture_patch is None else (patch, capture_patch.resolve())
     dsh_bin = _dsh_bin()
     with _ModelServer(completions) as model_server, ThreadPoolExecutor(max_workers=2) as workers:
-        harness = DeepSeekHarness(
+        harness = SmartWorkbench(
             cwd=str(workspace), runtime_cwd=str(workspace), dsh_home=str(home),
             dsh_bin=dsh_bin, profile="sdk", patches=tuple(str(item) for item in patches), model=model,
             base_url=model_server.url, api_key="keyless-commands-runtime",

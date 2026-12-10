@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-This package supplies a static brand watermark on the blank home and gives an `official` client build the DeepSeek Harness sidebar artwork. The shipped Web and Desktop compositions load it by default. Other build profiles retain their existing branding. The hero mark stays on its brand-mark fallback. The background renders no animation and adds no model requests.
+This package supplies a static brand watermark on the blank home and gives an `official` client build the Smart Workbench sidebar artwork. The shipped Web and Desktop compositions load it by default. Other build profiles retain their existing branding. The hero mark stays on its brand-mark fallback. The background renders no animation and adds no model requests.
 
 ## Table of Contents
 

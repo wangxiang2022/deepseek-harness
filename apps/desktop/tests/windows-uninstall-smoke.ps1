@@ -13,7 +13,7 @@ $expected = Get-Content (Join-Path $PSScriptRoot 'expected/windows-uninstall.jso
 $roaming = [Environment]::GetFolderPath('ApplicationData')
 $local = [Environment]::GetFolderPath('LocalApplicationData')
 $installPath = Join-Path $OutputDirectory 'Uninstall App'
-$homePath = Join-Path $OutputDirectory 'Harness Home'
+$homePath = Join-Path $OutputDirectory 'Smart Workbench Home'
 $externalPath = Join-Path $OutputDirectory 'External Project'
 $productDataPath = Join-Path $roaming $ProductName
 # Electron nests user data under the package scope; electron-builder strips the separator from the updater cache name.
@@ -147,7 +147,7 @@ try {
             $process = Start-Process -FilePath $launchUninstaller -ArgumentList ('/S _?=' + $linked) -PassThru -WindowStyle Hidden
             if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 2) { throw 'Linked root was not rejected' }
             if (-not (Test-Path -LiteralPath (Join-Path $externalPath 'keep.txt'))) { throw 'Unsafe root deleted external files' }
-            $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Harness-uninstall-' + $process.Id + '.txt')) -Raw
+            $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Smart Workbench-uninstall-' + $process.Id + '.txt')) -Raw
             if (-not $report.Contains('no deletion started')) { throw 'Unsafe scope missing from report' }
             $process.Dispose(); $process = $null
             [IO.Directory]::Delete($linked)
@@ -176,7 +176,7 @@ try {
                 $filename = [InstallerCapture]::FindClass($picker, 'Edit')
                 if ($filename -eq [IntPtr]::Zero) { throw 'Save filename control missing' }
                 $savedReport = Join-Path $OutputDirectory ('saved-report-' + [Guid]::NewGuid().ToString('N') + '.txt')
-                while ([InstallerCapture]::ControlText($filename) -ne 'DeepSeek-Harness-uninstall-report.txt') {
+                while ([InstallerCapture]::ControlText($filename) -ne 'DeepSeek-Smart Workbench-uninstall-report.txt') {
                     if ($timer.Elapsed.TotalSeconds -gt 20) { throw 'Save filename initialization did not finish' }
                     Start-Sleep -Milliseconds 25
                 }
@@ -199,7 +199,7 @@ try {
         }
         if ($mode -eq 'main-locked') {
             if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 2) { throw 'Locked main executable did not stop uninstall' }
-            $report = Get-Content (Join-Path $env:TEMP ("DeepSeek-Harness-uninstall-" + $process.Id + '.txt')) -Raw
+            $report = Get-Content (Join-Path $env:TEMP ("DeepSeek-Smart Workbench-uninstall-" + $process.Id + '.txt')) -Raw
             if (-not $report.Contains($ProductName + '.exe') -or -not $report.Contains('32')) { throw 'Locked executable missing from report' }
             if (-not (Test-Path -LiteralPath (Join-Path $installPath ('Uninstall ' + $ProductName + '.exe')))) { throw 'Retry uninstaller was removed' }
             if (-not (Test-Path -LiteralPath ('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\' + $RegistryKey))) { throw 'Retry uninstall entry was removed' }
@@ -209,13 +209,13 @@ try {
         }
         if ($mode -eq 'registration-error') {
             if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 0) { throw 'Registration failure blocked uninstall' }
-            $report = Get-Content (Join-Path $env:TEMP ("DeepSeek-Harness-uninstall-" + $process.Id + '.txt')) -Raw
+            $report = Get-Content (Join-Path $env:TEMP ("DeepSeek-Smart Workbench-uninstall-" + $process.Id + '.txt')) -Raw
             if (-not $report.Contains($environmentKey) -or -not $report.Contains('[Path]')) { throw 'Registry residual missing from report' }
         }
         if ($mode -eq 'auxiliary-locked') {
             if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 0) { throw 'Auxiliary failure blocked uninstall' }
             if (Test-Path -LiteralPath (Join-Path $installPath ($ProductName + '.exe'))) { throw 'Auxiliary failure retained main executable' }
-            $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Harness-uninstall-' + $process.Id + '.txt')) -Raw
+            $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Smart Workbench-uninstall-' + $process.Id + '.txt')) -Raw
             if (-not $report.Contains('held-log.txt')) { throw 'Auxiliary file missing from report' }
             $held.Dispose(); $held = $null
             Remove-Item -LiteralPath $residual
@@ -226,7 +226,7 @@ try {
         # A DSH_HOME inside the Electron directory protects that directory (and its scope) but not the other roots.
         $userDataRetained = $retained -or $mode -in @('home-inside', 'home-slash-inside')
         if ([IO.File]::ReadAllText((Join-Path $externalPath 'keep.txt')) -ne 'outside data root') { throw 'Cleanup followed a junction into a project' }
-        if (-not (Test-Path (Join-Path $homePath 'session.txt'))) { throw "Harness home retention failed: $mode" }
+        if (-not (Test-Path (Join-Path $homePath 'session.txt'))) { throw "Smart Workbench home retention failed: $mode" }
         if ((Test-Path (Join-Path $productDataPath 'state.txt')) -ne $retained) { throw "Product data retention failed: $mode" }
         if ((Test-Path (Join-Path $userDataPath 'Local State')) -ne $userDataRetained) { throw "Electron user data retention failed: $mode" }
         if ((Test-Path -LiteralPath $scopePath) -ne $userDataRetained) { throw "Package scope directory retention failed: $mode" }
@@ -304,7 +304,7 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $installPath ($ProductName + '.exe')))) { throw 'Partial takeover fixture lacks the A executable' }
     $process = Start-Process $uninstaller -ArgumentList ('/S /currentuser _?=' + $installPath) -PassThru -WindowStyle Hidden
     if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 2) { throw 'Existing stale directory was not rejected' }
-    $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Harness-uninstall-' + $process.Id + '.txt')) -Raw
+    $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Smart Workbench-uninstall-' + $process.Id + '.txt')) -Raw
     if (-not $report.Contains('Removal not confirmed') -or -not $report.Contains($newPath) -or -not $report.Contains($installPath)) { throw 'Silent rejection report lacks reason and both paths' }
     $process.Dispose(); $process = $null
     $process = Start-Process $uninstaller -ArgumentList ('/currentuser _?=' + $installPath) -PassThru
@@ -315,7 +315,7 @@ try {
     # TaskDialog common buttons are nested DirectUI controls; use TDM_CLICK_BUTTON with IDCANCEL.
     if (-not [InstallerCapture]::PostMessage([InstallerCapture]::TopLevel($continue), 0x466, [IntPtr]2, [IntPtr]::Zero)) { throw 'Could not cancel owner dialog' }
     if (-not $process.WaitForExit(30000) -or $process.ExitCode -ne 2) { throw 'Owner dialog cancellation did not stop uninstall' }
-    $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Harness-uninstall-' + $process.Id + '.txt')) -Raw
+    $report = Get-Content (Join-Path $env:TEMP ('DeepSeek-Smart Workbench-uninstall-' + $process.Id + '.txt')) -Raw
     if (-not $report.Contains('Removal not confirmed') -or -not $report.Contains($newPath) -or -not $report.Contains($installPath)) { throw 'Cancellation report lacks reason and both paths' }
     if (-not (Test-Path -LiteralPath (Join-Path $installPath ($ProductName + '.exe')))) { throw 'Cancellation deleted A' }
     $process.Dispose(); $process = $null
@@ -357,7 +357,7 @@ try {
     if ($held) { $held.Dispose() }
     if ($setup) { Stop-InstallerProcess $setup; $setup.Dispose() }
     if ($process) { Stop-InstallerProcess $process; $process.Dispose() }
-    if ($ProductName -ne ('Harness Installer Test ' + ([Guid]$RegistryKey).ToString('N').Substring(0, 8))) { throw 'Unexpected fixture identity' }
+    if ($ProductName -ne ('Smart Workbench Installer Test ' + ([Guid]$RegistryKey).ToString('N').Substring(0, 8))) { throw 'Unexpected fixture identity' }
     foreach ($key in @("Software\DSHUninstallTests\$RegistryKey", $protocolKey, "Software\$RegistryKey", "Software\Microsoft\Windows\CurrentVersion\Uninstall\$RegistryKey")) {
         [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($key, $false)
     }
@@ -369,7 +369,7 @@ try {
     # Only unique test identities below known application-data parents are removed.
     foreach ($pair in @(@($productDataPath, $roaming), @($scopePath, $roaming), @($cachePath, $local))) {
         $target = [IO.Path]::GetFullPath($pair[0])
-        if ([IO.Path]::GetDirectoryName($target) -ne $pair[1] -or -not ([IO.Path]::GetFileName($target).StartsWith('Harness Installer Test ') -or [IO.Path]::GetFileName($target).StartsWith('@harness-installer-test'))) { throw 'Unexpected fixture cleanup path' }
+        if ([IO.Path]::GetDirectoryName($target) -ne $pair[1] -or -not ([IO.Path]::GetFileName($target).StartsWith('Smart Workbench Installer Test ') -or [IO.Path]::GetFileName($target).StartsWith('@harness-installer-test'))) { throw 'Unexpected fixture cleanup path' }
         if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
     }
 }

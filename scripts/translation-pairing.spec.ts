@@ -388,7 +388,7 @@ describe('translation scope discovery', () => {
     'docs/guide.md',
     'python/guide.md',
     'python/sdk-runtime/README.md',
-    'python/sdk-runtime/src/deepseek_harness_runtime/README.md',
+    'python/sdk-runtime/src/smart_workbench_runtime/README.md',
   ])('includes %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(true)
   })
@@ -405,8 +405,8 @@ describe('translation scope discovery', () => {
     'packages/example/node_modules/dependency/README.md',
     'packages/example/lib/README.md',
     'coverage/report/README.md',
-    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-macos-arm64/README.md',
-    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/README.md',
+    'python/sdk-runtime/src/smart_workbench_runtime/runtime/smart-workbench-sdk-runtime-macos-arm64/README.md',
+    'python/sdk-runtime/src/smart_workbench_runtime/runtime/node/README.md',
   ])('excludes non-source or non-README path %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(false)
   })

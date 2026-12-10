@@ -274,6 +274,12 @@
     - id: authentication-token
       name: '@deepseek-ai/dsh-host-authentication-token'
 
+    # QMFH account login; disabled by default because it requires an external
+    # login service. Enable it in a deployment profile to gate the Web UI.
+    - id: authentication-qmfh
+      name: '@deepseek-ai/dsh-host-authentication-qmfh'
+      disabled: true
+
     # Raw Blob and ReadableStream uploads run independently of Connection's
     # RPC and generation service.
     - id: file-upload

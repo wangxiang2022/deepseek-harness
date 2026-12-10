@@ -7,7 +7,7 @@ import argparse
 import os
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness, RunResult
+from smart_workbench import SmartWorkbench, RunResult
 
 
 def display(result: RunResult) -> None:
@@ -33,7 +33,7 @@ def main() -> None:
     if not readme.is_file():
         parser.error("--workspace must contain README.md to provide conversation history")
 
-    with DeepSeekHarness(
+    with SmartWorkbench(
         dsh_home=str(args.dsh_home.resolve()),
         cwd=str(workspace),
         profile="sdk",

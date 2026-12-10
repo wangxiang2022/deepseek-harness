@@ -38,7 +38,7 @@ printf '%s\n' '{ "name": "dsh-profile-cua-mcp", "private": true, "dependencies":
 The Python runtime wheel ships the same installation: write the same manifest under the home the harness passes as `DSH_HOME`, then use its executable as the stdio command:
 
 ```python
-from deepseek_harness_runtime import resolve_bundled_launch_args
+from smart_workbench_runtime import resolve_bundled_launch_args
 
 command = [*resolve_bundled_launch_args(), "--profile", "cua-mcp"]  # the MCP stdio command
 ```

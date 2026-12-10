@@ -7,7 +7,7 @@ import argparse
 import os
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness, RunResult
+from smart_workbench import SmartWorkbench, RunResult
 
 
 def display(result: RunResult) -> None:
@@ -29,7 +29,7 @@ def main() -> None:
     if not args.preset.strip():
         parser.error("--preset must be non-blank")
 
-    with DeepSeekHarness(
+    with SmartWorkbench(
         dsh_home=str(args.dsh_home.resolve()), cwd=str(args.workspace.resolve()),
         profile="sdk", provider=args.provider, model=args.model,
         env={"DSH_PERMISSION_MODE": "workspace-write"},

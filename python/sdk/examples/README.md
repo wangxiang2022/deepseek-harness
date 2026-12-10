@@ -6,7 +6,7 @@ Runnable Python SDK examples over the sole application launcher, `dsh`. The Pyth
 
 ## Run the minimal agent
 
-Install `deepseek-harness-sdk`, export a model credential, then supply an isolated Harness home and workspace:
+Install `smart-workbench-sdk`, export a model credential, then supply an isolated Harness home and workspace:
 
 ```sh
 export DEEPSEEK_API_KEY=sk-your-key-here

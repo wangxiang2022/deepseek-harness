@@ -2,27 +2,27 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/sdk/README.md
-/deepseek-harness-python-sdk:
-  en: 43f7de064985e731
-  zh: 9ad59629660b1f13
-/deepseek-harness-python-sdk/optional-office-operations:
-  en: ddf4dabea526cef1
-  zh: 6e31cab10d2f3ed8
-/deepseek-harness-python-sdk/start-a-runtime:
-  en: 130fcf823217a00b
-  zh: 59013ce608934404
-/deepseek-harness-python-sdk/run-text-and-commands:
-  en: 6dec2d510bce71bd
-  zh: 742ca999aaacd137
-/deepseek-harness-python-sdk/client-approvals:
-  en: 1d18c09832dd4a42
-  zh: 6e7260b650a1f987
-/deepseek-harness-python-sdk/customize-plugins:
+/smart-workbench-python-sdk:
+  en: 6c0ff6c5de341211
+  zh: 97114868313483d3
+/smart-workbench-python-sdk/optional-office-operations:
+  en: 4335c196264b11da
+  zh: 65e60feb37d8a56e
+/smart-workbench-python-sdk/start-a-runtime:
+  en: c3c1a6297682e528
+  zh: 9aa21eabe0a85d30
+/smart-workbench-python-sdk/run-text-and-commands:
+  en: 4afd865194d957a0
+  zh: 8478c64b2239f38d
+/smart-workbench-python-sdk/client-approvals:
+  en: de60af2cbc42baf2
+  zh: 145bb53c67812c68
+/smart-workbench-python-sdk/customize-plugins:
   en: 5d91d1905add265f
   zh: ecec2471aba1d2ad
-/deepseek-harness-python-sdk/native-user-questions:
-  en: 979ad00fe498b2be
-  zh: 4b656bd268292a13
-/deepseek-harness-python-sdk/results-and-notifications:
+/smart-workbench-python-sdk/native-user-questions:
+  en: 6704a0bd8a4707ac
+  zh: 7a8b7425b2373903
+/smart-workbench-python-sdk/results-and-notifications:
   en: 26dcdc193e82adb5
   zh: 5d4075ff9859b0ce

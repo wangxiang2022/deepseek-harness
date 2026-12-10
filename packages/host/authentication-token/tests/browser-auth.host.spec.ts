@@ -231,6 +231,42 @@ describe('BrowserAuth', () => {
     })
   })
 
+  it('issues and expires an authority-bound credential for a caller-owned peer', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-10T00:00:00.000Z'))
+    const auth = await createAuth(new RecordCredentials())
+    const id = 'qmfh-owner' as PeerId
+    const authority = '127.0.0.1:3080'
+    const issued = auth.issueCredential(request('/', authority), false, id)
+    if (issued === undefined) throw new Error('issueCredential returned no Set-Cookie value')
+    expect(issued).toMatch(/; Max-Age=2592000; Path=\/; Expires=.*; HttpOnly; SameSite=Strict$/u)
+    expect(issued).not.toContain('Secure')
+    const cookie = issued.split(';', 1)[0]!
+    const [name, value] = cookie.split('=') as [string, string]
+    const issuedAt = Date.now()
+    expect(JSON.parse(Buffer.from(value.split('.')[1]!, 'base64url').toString('utf8'))).toEqual({
+      version: 2,
+      authority,
+      id,
+      issuedAt,
+      expiresAt: issuedAt + 30 * 86_400_000,
+    })
+    expect(auth.authenticateApi(request('/', authority, { cookie }))).toBe(id)
+    expect(auth.authenticateApi(request('/', authority, { cookie }), true)).toBeUndefined()
+    expect(auth.isAuthenticated(request('/', authority, { cookie }))).toBe(false)
+
+    const tls = auth.issueCredential(request('/', 'harness.example'), true, id)
+    if (tls === undefined) throw new Error('issueCredential returned no TLS Set-Cookie value')
+    const tlsPair = tls.split(';', 1)[0]!
+    expect(tls).toContain('; Secure')
+    expect(auth.authenticateApi(request('/', 'harness.example', { cookie: tlsPair }), true)).toBe(id)
+
+    expect(auth.expireCredential(request('/', authority), false)).toBe(expired(cookie))
+    expect(auth.expireCredential(request('/', 'harness.example'), true)).toBe(expired(tlsPair, true))
+    expect(auth.issueCredential({ headers: {} }, false, id)).toBeUndefined()
+    expect(auth.expireCredential({ headers: {} }, false)).toBeUndefined()
+  })
+
   it('keeps HTTPS port 443 distinct from HTTP port 80 with one signing secret', async () => {
     const auth = await createAuth(new RecordCredentials())
     const plain = exchange(auth, 'harness.example')

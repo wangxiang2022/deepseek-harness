@@ -25,9 +25,9 @@ export function FishLogo({ size = 24, className }: IconProps) {
     >
       <defs>
         <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0" stopColor="#F6E3BC" />
-          <stop offset="0.55" stopColor="#E0C28D" />
-          <stop offset="1" stopColor="#B4883F" />
+          <stop offset="0" stopColor="#BE8C35" />
+          <stop offset="0.55" stopColor="#A27527" />
+          <stop offset="1" stopColor="#745216" />
         </linearGradient>
       </defs>
       <circle cx="120" cy="120" r="106" stroke={gold} strokeWidth="8" />

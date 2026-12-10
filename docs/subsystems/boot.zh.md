@@ -641,7 +641,7 @@ Background retrieval backed by a versioned storage domain.
 ```ts cordis-catalog
 /**
  * Read without I/O. Later reads may return different values; existing snapshots remain immutable.
- * @see [Reading and subscribing](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
+ * @see [Reading and subscribing](<your-repository-url>/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
  * @returns Current immutable snapshot. For cached settings, the fetch time comes from the saved record.
  */
 get(): RemoteConfigSnapshot
@@ -650,7 +650,7 @@ get(): RemoteConfigSnapshot
  * Deliver the current snapshot immediately, then the first usable configuration and changes to known feature values.
  * @param listener Receives an immutable snapshot. Delivery does not wait for asynchronous callbacks.
  * @returns A disposer that stops delivery for this subscription.
- * @see [Reading and subscribing](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
+ * @see [Reading and subscribing](<your-repository-url>/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
  */
 subscribe(listener: (snapshot: RemoteConfigSnapshot) => void | Promise<void>): () => void
 ```

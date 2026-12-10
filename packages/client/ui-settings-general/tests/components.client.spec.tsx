@@ -312,10 +312,10 @@ describe('current version', () => {
   )
 
   it.each([
-    ['Current version: 1.2.3-rc.4', en],
-    ['当前版本：1.2.3-rc.4', zh],
+    ['Current version: 2.0.0-alpha-Pure', en],
+    ['当前版本：2.0.0-alpha-Pure', zh],
   ])('renders the localized release label %s', (expected, dictionary) => {
-    vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3-rc.4')
+    vi.stubEnv('DSH_CLIENT_VERSION', '2.0.0-alpha-Pure')
     const translate: TriggerContentProps['t'] = (key, params) => {
       let text = (dictionary as Record<string, string>)[key] ?? key
       for (const [name, value] of Object.entries(params ?? {})) text = text.replace(`{${name}}`, String(value))
@@ -333,7 +333,7 @@ describe('current version', () => {
   })
 
   it('unlocks the nightly channel after 5 clicks and confirmation while keeping Cancel focused first', async () => {
-    vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3-rc.4')
+    vi.stubEnv('DSH_CLIENT_VERSION', '2.0.0-alpha-Pure')
     const store = createSnapshotStore<import('../src/client/desktop-channel-source.ts').DesktopChannelSnapshot>({
       failed: false,
       state: { channel: 'stable', unlocked: false, changing: false },

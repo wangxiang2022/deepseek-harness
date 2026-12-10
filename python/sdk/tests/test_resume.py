@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 import pytest
 
-from deepseek_harness import DeepSeekHarness, HarnessClient, ResumeSessionOptions
-from deepseek_harness.errors import JsonRpcError
+from smart_workbench import SmartWorkbench, HarnessClient, ResumeSessionOptions
+from smart_workbench.errors import JsonRpcError
 
 
 @pytest.mark.parametrize(("outcome", "options", "expected_params"), [
@@ -50,7 +50,7 @@ for line in sys.stdin:
 """,
         encoding="utf-8",
     )
-    with DeepSeekHarness(
+    with SmartWorkbench(
         _launch_args=(sys.executable, str(script)),
         env={"OUTCOME": outcome, "REQUESTS": str(requests)},
     ) as harness:

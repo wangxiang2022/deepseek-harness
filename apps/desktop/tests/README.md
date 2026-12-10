@@ -71,7 +71,7 @@ Use this walkthrough when a change can affect update selection, downloading, ins
 ### Prepare the run
 
 1. Record the platform, architecture, source revision, starting version, target version, and expected behavior. Use an upgradeable version pair for installation tests; reserve equal or older targets for rejection tests. Follow the [packaging guide](../packaging/README.md) for existing build and artifact retrieval paths.
-2. Confirm which installation and data the test will affect. Prefer a dedicated OS account or virtual machine, or a test application with its own identity and data paths; copying an application directory alone does not isolate installer registrations or user data. Record the actual application, user-data, Harness home, and updater-cache paths; both versions must use the same test data. A test distribution URL alone provides no such isolation. Preserve any existing installation and data before replacement.
+2. Confirm which installation and data the test will affect. Prefer a dedicated OS account or virtual machine, or a test application with its own identity and data paths; copying an application directory alone does not isolate installer registrations or user data. Record the actual application, user-data, Smart Workbench home, and updater-cache paths; both versions must use the same test data. A test distribution URL alone provides no such isolation. Preserve any existing installation and data before replacement.
 3. Launch the starting version and confirm its workspace works before changing its update source. Create a recognizable test session and settings to check after upgrading. Save the original update configuration and record any cache clearing or other test-only changes.
 
 ### Point the application at a local feed
